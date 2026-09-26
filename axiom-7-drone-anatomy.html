@@ -248,7 +248,11 @@
   .target-ring { position:absolute; left:50%; top:50%; width:30px; height:30px; transform:translate(-50%,-50%); border:1px solid rgba(255,128,128,.8); border-radius:50%; box-shadow:0 0 14px rgba(255,80,80,.4); }
   .target-box { position:absolute; left:50%; top:50%; width:60px; height:60px; transform:translate(-50%,-50%); border:1px solid rgba(255,120,120,.8); box-shadow:0 0 0 1px rgba(255,120,120,.14), 0 0 16px rgba(255,80,80,.25); animation:boxPulse 2.2s ease-in-out infinite; }
   .radar-target::before { content:''; position:absolute; left:50%; top:50%; width:82px; height:1px; transform:translate(-16px,-50%) rotate(-18deg); background:linear-gradient(90deg, rgba(255,120,120,0), rgba(255,120,120,.9), rgba(255,120,120,0)); box-shadow:0 0 12px rgba(255,120,120,.65); }
-  .radar-sweep { position:absolute; left:50%; top:50%; width:48%; height:2px; background:linear-gradient(90deg, rgba(120,255,182,0), rgba(120,255,182,.95), rgba(120,255,182,0)); transform-origin:left center; animation:sweep 5s linear infinite; box-shadow:0 0 22px rgba(120,255,182,.7); }
+  .radar-sweep { position:absolute; left:50%; top:50%; width:48%; height:2px; background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity:0.75;
+    animation: sweep 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
   .radar-label { position:absolute; right:26px; bottom:26px; color:rgba(166,255,210,.9); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
 
   .radar-ring{
@@ -1041,7 +1045,9 @@
     { idx:'01', name:'Flight Controller', desc:'The nervous system. Reads sensor data eight thousand times a second and translates stick input into individual motor commands.', spec:'MCU', val:'STM32F7' },
     { idx:'02', name:'GPS / IMU Module', desc:'Tells the aircraft where it is and which way is down — gyroscope, accelerometer, magnetometer and satellite positioning in one puck.', spec:'Sats', val:'GPS+GLONASS' },
     { idx:'03', name:'Brushless Motors', desc:'Four outrunner motors, one per arm, spinning the propellers directly with no gearbox to add slop or weight.', spec:'KV', val:'1960' },
-    { idx:'04', name:'Carbon Propellers', desc:'Five blades per prop trade a little efficiency for a quieter, smoother thrust curve — useful for stable camera work.', spec:'Pitch', val:'4.3"' },
+    { idx:'04', name:'Carbon Propellers', desc:'Five blades per prop trade a little efficiency for a quieter, smoother thru    git add .
+    git commit -m "Update Wingstone landing page"
+    git push curve — useful for stable camera work.', spec:'Pitch', val:'4.3"' },
     { idx:'05', name:'ESC Array', desc:'Converts battery DC into the three-phase AC each motor needs, switching thousands of times a second to control speed precisely.', spec:'Current', val:'45A cont.' },
     { idx:'06', name:'Landing Skids', desc:'Damped carbon legs that absorb the shock of touchdown so the gimbal never takes the hit.', spec:'Travel', val:'12mm' },
     { idx:'07', name:'LiPo Battery', desc:'A 6-cell lithium-polymer pack sits low in the frame, keeping the center of mass beneath the rotor plane.', spec:'Capacity', val:'5200mAh' },

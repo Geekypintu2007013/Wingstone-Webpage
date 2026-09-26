@@ -45,6 +45,8 @@ contactForm?.addEventListener('submit', (event) => {
   const form = event.currentTarget;
   const message = form.querySelector('.form-message');
   const phoneFrame = form.querySelector('.phone-frame');
+  const emailInput = form.querySelector('input[type="email"]');
+  const mobileInput = form.querySelector('input[type="tel"]');
 
   if (!form.checkValidity()) {
     message.textContent = 'Please fill in the required details before sending.';
@@ -53,16 +55,25 @@ contactForm?.addEventListener('submit', (event) => {
     return;
   }
 
+  const email = emailInput?.value?.trim() || 'wingstonelabs@gmail.com';
+  const mobile = mobileInput?.value?.trim() || '';
+  const subject = encodeURIComponent('Wingstone enquiry');
+  const body = encodeURIComponent(
+    `Email: ${email}\nMobile: ${mobile}\n\nPlease connect with me regarding a project or enquiry.`
+  );
+  const mailtoLink = `mailto:wingstonelabs@gmail.com?subject=${subject}&body=${body}`;
+
   phoneFrame?.classList.remove('sending');
   void phoneFrame?.offsetWidth;
   phoneFrame?.classList.add('sending');
 
-  message.textContent = 'Signal received. We will be in touch shortly.';
+  message.textContent = 'Opening your email app…';
   message.style.color = '#55d8ff';
 
   setTimeout(() => {
     phoneFrame?.classList.remove('sending');
-  }, 900);
+    window.location.href = mailtoLink;
+  }, 450);
 
   form.reset();
 });
