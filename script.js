@@ -21,6 +21,16 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 
+// Keep content visible if IntersectionObserver is unavailable or a reveal
+// is missed because it is outside the initial viewport flow.
+if (!('IntersectionObserver' in window)) {
+  document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+} else {
+  window.setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
+  }, 1800);
+}
+
 const countObserver = new IntersectionObserver((entries, currentObserver) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
